@@ -41,7 +41,7 @@ def update():
     return 'Missing or invalid Authorisation header', 401
 
   token = auth_header.replace('Bearer ', '')
-  token_expect = os.environ.get('DEPLOY_TOKEN')
+  token_expect = os.environ.get('ACCESS_TOKEN')
   if token != token_expect:
     return 'Invalid token', 401
 
@@ -53,4 +53,4 @@ def update():
 
   wsgi_path = os.environ.get('WSGI_PATH')
   os.system(f'touch {wsgi_path}')
-  return 'Updated successfully', 200
+  return 'App updated', 200
