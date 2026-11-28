@@ -10,17 +10,17 @@
 - `source sync.sh`
 
 ## Install
-- `penv`
+- `fsync`
 
 ## Database
-- `flask db upgrade`
+- `fdb upgrade`
 
 ## Develop
-- `flask run`
+- `frun`
 - [view](http://localhost:5000)
 
 ## Deploy
-- `git push`
+- `fpush`
 - [health](https://dmikes.eu.pythonanywhere.com/health)
 - [view](https://dmikes.eu.pythonanywhere.com)
 

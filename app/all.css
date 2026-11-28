@@ -79,7 +79,9 @@ body {
   margin: 0;
   padding: 0;
   text-align: center;
-  width: 300px; }
+  width: 300px;
+  background-color: var(--back-3);
+  color: var(--text-1); }
 
 #flash-messages {
   animation: flashFadeOut 0.5s ease-in forwards; }

@@ -12,6 +12,6 @@ jobs:
     steps:
     - name: Trigger update webhook
       run: |
-        curl -X GET \
-        -H "Authorisation: Bearer ${{ secrets.ACCESS_TOKEN }}" \
+        curl --fail-with-body -sS -X GET \
+        -H "Authorisation: Bearer ${{ secrets.DEPLOY_TOKEN }}" \
         "${{ secrets.DEPLOY_URL }}"

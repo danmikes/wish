@@ -28,6 +28,14 @@ document.addEventListener('DOMContentLoaded', function() {
   const addBtn = document.getElementById('add-image-btn');
   const deleteBtn = document.getElementById('delete-image-btn');
 
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') {
+      window.location = document.querySelector('.button.brown').onclick
+        ? "{{ url_for('wish.wishes') }}"
+        : '/';
+    }
+  });
+
   let currentImage = "{{ wish.image }}";
   let addedImages = [];
   let markedForDeletion = [];

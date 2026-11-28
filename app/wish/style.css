@@ -201,6 +201,17 @@
   font-size: var(--large);
 }
 
+.card-form .input,
+.card-form .textarea {
+  background-color: var(--back-3);
+  color: var(--text-1);
+}
+
+.card-form ::selection {
+  background: darkorange;
+  color: #000;
+}
+
 .card-form {
   padding: 10px !important;
 }

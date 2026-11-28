@@ -1,3 +1,4 @@
+import hmac
 import os
 from flask import Blueprint, redirect, render_template, request, session, url_for
 from flask_login import current_user
@@ -36,21 +37,16 @@ def health():
 
 @base.route('/update', methods=['GET'])
 def update():
-  auth_header = request.headers.get('Authorisation')
-  if not auth_header or not auth_header.startswith('Bearer '):
-    return 'Missing or invalid Authorisation header', 401
+  auth_header = request.headers.get('Authorisation', '')
+  token = auth_header.removeprefix('Bearer ').strip()
+  token_expect = os.environ.get('DEPLOY_TOKEN')
 
-  token = auth_header.replace('Bearer ', '')
-  token_expect = os.environ.get('ACCESS_TOKEN')
-  if token != token_expect:
+  if not token_expect or not hmac.compare_digest(token, token_expect):
     return 'Invalid token', 401
 
-  work_dir = os.environ.get('WORK_DIR')
-  repo = Repo(work_dir)
-  origin = repo.remotes.origin
-  origin.fetch()
+  repo = Repo(os.environ['WORK_DIR'])
+  repo.remotes.origin.fetch()
   repo.git.reset('--hard', 'origin/main')
 
-  wsgi_path = os.environ.get('WSGI_PATH')
-  os.system(f'touch {wsgi_path}')
+  os.utime(os.environ['WSGI_PATH'])
   return 'App updated', 200
