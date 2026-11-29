@@ -94,13 +94,26 @@ body {
   margin: 0;
   padding: 0;
   text-align: center;
-  width: 300px;
-  background-color: var(--back-3);
-  color: var(--text-1);
+}
+
+.notifications {
+  flex: 0 1 300px;
+  min-width: 0;
+}
+
+.notification {
+  overflow-wrap: anywhere;
+  width: 100%;
 }
 
 #flash-messages {
-  animation: flashFadeOut 0.5s ease-in forwards;
+  animation: flashFadeOut 2s ease-in 1s forwards;
+  max-width: 90vw;
+  box-sizing: border-box;
+  padding: 0.5rem 0.75rem;
+  font-size: 0.9rem;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
 }
 
 @keyframes flashFadeOut {
@@ -185,6 +198,16 @@ body {
 
   .header-container {
     justify-content: space-between;
+  }
+}
+
+@media screen and (max-width: 468px) {
+  .header-container .navbar-item {
+    padding: 0;
+  }
+
+  .header-container .navbar-link {
+    padding: .75em !important;
   }
 }
 
