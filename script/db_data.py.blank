@@ -1,0 +1,9 @@
+USER_DATA = [
+  {'username': '<user1>', '<pass1>': '<user1>'},
+  {'username': '<user2>', '<pass2>': '<user2>'},
+]
+
+WISH_DATA = [
+  {'owner': '<user1>', 'description': '<wish1>', 'url': None, 'image': None},
+  {'owner': '<user2>', 'description': '<wish2>', 'url': None, 'image': None},
+]

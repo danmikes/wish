@@ -16,3 +16,6 @@ __pycache__/
 # run
 app/upload/
 instance/
+
+# data
+script/db_data.py
