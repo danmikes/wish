@@ -36,6 +36,8 @@
       'price': wish.price,
       'image': wish.image,
       'domain': wish.domain,
+      'is_bought': wish.is_bought,
+      'is_buyer': False,
       'is_owner': True,
       } %}
       {% include 'wish/card.htm' %}
@@ -64,7 +66,7 @@
       'owner': wish.owner,
       'buyer': wish.buyer,
       'is_owner': False,
-      'is_buyer': wish.buyer.id == current_user.id,
+      'is_buyer': wish.is_buyer,
       } %}
       {% include 'wish/card.htm' %}
     </div>
