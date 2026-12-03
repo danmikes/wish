@@ -1,6 +1,6 @@
 {% set _wish=content.wish %}
 
-<div class="card {% if prop.is_bought%}is-bought{% endif %} {% if prop.is_bought and not prop.is_buyer and not prop.is_owner %}is-not-buyer{% endif %}" data-bought="{{ _wish.bought }}" data-id="{{ prop.id }}" style="transition: transform 0.3s;">
+<div class="card {% if prop.is_bought and not prop.is_owner%}is-bought{% endif %} {% if prop.is_bought and not prop.is_buyer %}is-not-buyer{% endif %}" data-bought="{{ _wish.bought }}" data-id="{{ prop.id }}" style="transition: transform 0.3s;">
   <div class="card-header">
     <p>{{ prop.description }}</p>
   </div>
