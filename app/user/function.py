@@ -19,7 +19,7 @@ def handle_login(form, request):
         return redirect(next)
       else:
         flash('Invalid credentials', 'warning')
-    except Exception as e:
+    except Exception:
       flash('Login error; retry', 'warning')
 
   flash_errors(form)

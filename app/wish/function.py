@@ -105,7 +105,7 @@ def delete_wish(wish):
     db.session.delete(wish)
     db.session.commit()
     return None
-  except Exception as e:
+  except Exception
     db.session.rollback()
     return wish
 
@@ -186,7 +186,7 @@ def toggle_wish(wish):
       flash('Wish bought', 'info')
     db.session.commit()
     return True
-  except SQLAlchemyError as e:
+  except SQLAlchemyError:
     db.session.rollback()
     flash('Wish not updated', 'warning')
     return False
