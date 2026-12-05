@@ -38,7 +38,6 @@ p {
 .sticky-block {
   position: sticky;
   top: 0;
-  margin-bottom: 10px;
   z-index: 100;
   background-color: var(--back-2); }
 

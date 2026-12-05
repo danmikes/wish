@@ -9,9 +9,11 @@ from .function import (
   register_blueprints,
 )
 from .function import db
+from .util.function import format_price
 
 def create_app():
   app = Flask(__name__, static_folder='static')
+  app.add_template_filter(format_price, 'price')
 
   @app.before_request
   def before_request():

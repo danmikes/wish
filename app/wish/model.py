@@ -1,4 +1,3 @@
-from sqlalchemy import Numeric
 import tldextract
 from flask_login import current_user
 from urllib.parse import urlparse, urlunparse
@@ -11,7 +10,7 @@ class Wish(db.Model):
 
   description = db.Column(db.String(255), nullable=False)
   url = db.Column(db.String(255))
-  price = db.Column(Numeric(10, 2), nullable=True)
+  price = db.Column(db.Integer, nullable=True)
   image = db.Column(db.String(255))
 
   owner_id = db.Column(db.Integer, db.ForeignKey('user.id', ondelete='CASCADE'), index=True)
