@@ -1,6 +1,7 @@
 import hmac
 import os
 import shutil
+import subprocess
 from flask import Blueprint, redirect, render_template, request, session, url_for
 from flask_login import current_user
 from flask_migrate import upgrade
@@ -56,10 +57,13 @@ def update():
   if os.path.exists(db_path):
     shutil.copy2(db_path, db_path + '.bak')
 
-  try:
-    upgrade()
-  except Exception as e:
-    return f'Migration failed: {e}', 500
+  flask_bin = os.path.join(work_dir, '.venv', 'bin', 'flask')
+  result = subprocess.run(
+    [flask_bin, '--app', 'wsgi', 'db', 'upgrade'],
+    cwd=work_dir, capture_output=True, text=True, timeout=120,
+  )
+  if result.returncode != 0:
+    return f'Migration failed:\n{result.stderr[-2000:]}', 500
 
   os.utime(os.environ['WSGI_PATH'])
   return 'App updated', 200
