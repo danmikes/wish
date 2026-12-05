@@ -1,7 +1,9 @@
 import hmac
 import os
+import shutil
 from flask import Blueprint, redirect, render_template, request, session, url_for
 from flask_login import current_user
+from flask_migrate import upgrade
 from git import Repo
 
 base = Blueprint('base', __name__, static_folder='static', template_folder='template')
@@ -44,9 +46,20 @@ def update():
   if not token_expect or not hmac.compare_digest(token, token_expect):
     return 'Invalid token', 401
 
-  repo = Repo(os.environ['WORK_DIR'])
+  work_dir = os.environ['WORK_DIR']
+
+  repo = Repo(work_dir)
   repo.remotes.origin.fetch()
   repo.git.reset('--hard', 'origin/main')
+
+  db_path = os.path.join(work_dir, 'instance', 'data.db')
+  if os.path.exists(db_path):
+    shutil.copy2(db_path, db_path + '.bak')
+
+  try:
+    upgrade()
+  except Exception as e:
+    return f'Migration failed: {e}', 500
 
   os.utime(os.environ['WSGI_PATH'])
   return 'App updated', 200
