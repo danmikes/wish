@@ -1,45 +1,39 @@
-document.addEventListener('DOMContentLoaded', function() {
+document.addEventListener('DOMContentLoaded', () => {
+  const DEFAULT_TAB = 'current-user';
   const tabs = document.querySelectorAll('.tab-link');
-  const tabContents = document.querySelectorAll('.tab-content');
+  const contents = document.querySelectorAll('.tab-content');
+  const select = document.getElementById('tab-select'); // null if not rendered
+
+  const store = {
+    get() { try { return localStorage.getItem('activeTab'); } catch { return null; } },
+    set(v) { try { localStorage.setItem('activeTab', v); } catch { /* ignore */ } },
+  };
 
   function setActiveTab(tabId) {
-    tabs.forEach(tab => tab.classList.remove('is-active'));
-    tabContents.forEach(content => content.classList.remove('is-active'));
+    const content = document.getElementById(tabId);
+    const exists = [...tabs].some(t => t.dataset.tab === tabId);
+    if (!content || !exists) return false;
 
-    const selectedTab = document.querySelector(`.tab-link[data-tab="${tabId}"]`);
-    const selectedContent = document.getElementById(tabId);
-
-    if (selectedTab && selectedContent) {
-      selectedTab.classList.add('is-active');
-      selectedContent.classList.add('is-active');
-      localStorage.setItem('activeTab', tabId);
-    } else {
-      console.error(`Could not find tab with id: ${tabId}`);
-    }
+    tabs.forEach(t => t.classList.toggle('is-active', t.dataset.tab === tabId));
+    contents.forEach(c => c.classList.toggle('is-active', c === content));
+    if (select) select.value = tabId; // keep dropdown in sync
+    store.set(tabId);
+    return true;
   }
 
   tabs.forEach(tab => {
-    tab.addEventListener('click', function(e) {
+    tab.addEventListener('click', e => {
       e.preventDefault();
-      const tabId = this.getAttribute('data-tab');
-      setActiveTab(tabId);
+      setActiveTab(tab.dataset.tab);
     });
   });
 
-  const savedTab = localStorage.getItem('activeTab');
-  if (savedTab && document.getElementById(savedTab)) {
-    setActiveTab(savedTab);
-  } else {
-    setActiveTab('current-user');
+  if (select) {
+    select.addEventListener('change', () => setActiveTab(select.value));
   }
 
-  document.addEventListener('click', function(event) {
-    if (!event.target.closest('.card-image')) {
-    }
-  });
-
-  document.addEventListener('keydown', function(event) {
-    if (event.key == 'Escape') {
-    }
-  });
+  // Restore the saved tab, falling back to the default if it no longer exists
+  if (!setActiveTab(store.get())) {
+    setActiveTab(DEFAULT_TAB);
+  }
 });

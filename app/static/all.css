@@ -238,6 +238,20 @@ p {
 .modal li {
   margin-bottom: 0.3em; }
 
+.select select {
+  background-color: var(--back-2);
+  border: 1px solid var(--bord-2);
+  border-radius: 10px; }
+
+.select select:is(:hover, :focus) {
+  border-color: var(--bord-1); }
+
+.select select option {
+  background-color: var(--back-2); }
+
+.select:not(.is-multiple):not(.is-loading)::after {
+  border-color: var(--text-1); }
+
 :root {
   --black: #383838;
   --darkgrey: #666;

@@ -9,15 +9,28 @@
 {% block title %}{{ _wish.wishes }}{% endblock %}
 
 {% block sticky %}
-<div class="tabs is-centered">
+<div class="tabs is-centered is-hidden-mobile">
   <ul style="margin: 0;">
-    <li id="tab-current-user" class="tab-link is-toggle-rounded it-toggle" data-tab="current-user"><a
-        href="#current-user">{{ current_user.username }}</a></li>
+    <li class="tab-link is-toggle-rounded it-toggle" data-tab="current-user">
+      <a href="#current-user">{{ current_user.username }}</a>
+    </li>
     {% for user in users_they %}
-    <li class="tab-link is-rounded" data-tab="tab-{{ user.id }}"><a href="#tab-{{ user.id }}">{{ user.username }}</a>
+    <li class="tab-link is-rounded" data-tab="tab-{{ user.id }}">
+      <a href="#tab-{{ user.id }}">{{ user.username }}</a>
     </li>
     {% endfor %}
   </ul>
+</div>
+
+<div class="is-hidden-tablet" style="padding: 0.5rem 1rem;">
+  <div class="select is-fullwidth is-rounded">
+    <select id="tab-select" aria-label="Choose user">
+      <option value="current-user">{{ current_user.username }}</option>
+      {% for user in users_they %}
+      <option value="tab-{{ user.id }}">{{ user.username }}</option>
+      {% endfor %}
+    </select>
+  </div>
 </div>
 {% endblock %}
 
