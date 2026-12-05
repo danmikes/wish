@@ -1,4 +1,4 @@
-from flask import Blueprint, flash, jsonify, redirect, render_template, request, url_for
+from flask import abort, Blueprint, flash, jsonify, redirect, render_template, request, url_for
 from flask_login import current_user, login_required
 from ..util.flash import flash_errors
 from ..user.model import User
@@ -7,6 +7,12 @@ from .model import Wish
 from .function import add_wish, delete_wish, edit_wish, toggle_wish
 
 wish = Blueprint('wish', __name__, url_prefix='/wish', static_folder='static', template_folder='.')
+
+def get_own_wish(wish_id):
+  wish = Wish.query.get_or_404(wish_id)
+  if wish.owner_id != current_user.id:
+    abort(403)
+  return wish
 
 @wish.route('/all', methods=['GET'])
 @login_required
@@ -32,7 +38,7 @@ def wish_add():
 @wish.route('/edit/<int:wish_id>', methods=['GET', 'POST'])
 @login_required
 def wish_edit(wish_id):
-  wish = Wish.query.get_or_404(wish_id)
+  wish = get_own_wish(wish_id)
   form = WishForm(obj=wish)
 
   if request.method == 'POST':
@@ -45,7 +51,7 @@ def wish_edit(wish_id):
 @wish.route('/delete/<int:wish_id>', methods =['GET', 'DELETE'])
 @login_required
 def wish_delete(wish_id):
-  wish = Wish.query.get_or_404(wish_id)
+  wish = get_own_wish(wish_id)
 
   try:
     delete_wish(wish)
@@ -57,7 +63,7 @@ def wish_delete(wish_id):
 @wish.route('/toggle/<int:wish_id>', methods=['GET'])
 @login_required
 def wish_toggle(wish_id):
-  wish = Wish.query.get_or_404(wish_id)
+  wish = get_own_wish(wish_id)
   toggle_wish(wish)
 
   return redirect(url_for('wish.wishes'))
