@@ -1,4 +1,5 @@
 import os
+from decimal import Decimal, ROUND_HALF_UP
 from flask import current_app, flash
 from flask_login import current_user
 from PIL import Image
@@ -9,6 +10,11 @@ from ..util.logger import log
 from .. import db
 
 DIMENSION_MAX = 400
+
+def round_price(value):
+  if value is None:
+    return None
+  return int(Decimal(value).quantize(Decimal('1'), rounding=ROUND_HALF_UP))
 
 def get_upload_folder():
   return current_app.config['UPLOAD_FOLDER']
@@ -75,7 +81,7 @@ def fill_wish(form, wish=None):
   )
   wish.description = form.description.data
   wish.url = Wish.clean_url(form.url.data) if form.url.data else None
-  wish.price = form.price.data
+  wish.price = round_price(form.price.data)
 
   # if form.image.data:
   #   wish.image = form.image.data
