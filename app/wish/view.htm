@@ -8,7 +8,7 @@
 
 {% block title %}{{ _wish.wishes }}{% endblock %}
 
-{% block content %}
+{% block sticky %}
 <div class="tabs is-centered">
   <ul style="margin: 0;">
     <li id="tab-current-user" class="tab-link is-toggle-rounded it-toggle" data-tab="current-user"><a
@@ -19,7 +19,9 @@
     {% endfor %}
   </ul>
 </div>
+{% endblock %}
 
+{% block content %}
 <div id="current-user" class="tab-content">
   <div class="card-add">
     <a href="{{ url_for('wish.wish_add') }}" class="button green" style="width: 5rem;">{{ _wish.new }}</a>
@@ -37,7 +39,7 @@
 </div>
 {% endfor %}
 {% endblock %}
-
+  
 {% block js %}
 <script src="{{ url_for('wish.static', filename='tab.js') }}"></script>
 {% endblock %}

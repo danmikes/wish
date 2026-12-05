@@ -23,7 +23,10 @@
   font="{{ session.get('font', 'medium') }}"
   id="body">
   <div class="page-container">
-    {% include 'base/header.htm' %}
+    <div class="sticky-block">
+      {% include 'base/header.htm' %}
+      {% block sticky %}{% endblock %}
+    </div>
 
     <div class="container is-max-desktop">
       <div class="content">
