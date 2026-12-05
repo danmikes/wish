@@ -105,7 +105,7 @@ def delete_wish(wish):
     db.session.delete(wish)
     db.session.commit()
     return None
-  except Exception
+  except Exception:
     db.session.rollback()
     return wish
 

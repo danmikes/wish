@@ -63,7 +63,7 @@ def wish_delete(wish_id):
 @wish.route('/toggle/<int:wish_id>', methods=['GET'])
 @login_required
 def wish_toggle(wish_id):
-  wish = get_own_wish(wish_id)
+  wish = Wish.query.get_or_404(wish_id)
   toggle_wish(wish)
 
   return redirect(url_for('wish.wishes'))
