@@ -11,7 +11,7 @@ from .function import (
 from .function import db
 
 def create_app():
-  app = Flask(__name__, static_folder='/', template_folder='/')
+  app = Flask(__name__, static_folder='static', template_folder='.')
 
   @app.before_request
   def before_request():

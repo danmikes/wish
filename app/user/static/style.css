@@ -4,10 +4,7 @@
   padding: 20px;
 }
 
-.form .label {
-  font-size: var(--medium);
-}
-
+.form .label,
 .form .control {
   font-size: var(--medium);
 }

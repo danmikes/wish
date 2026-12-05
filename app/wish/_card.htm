@@ -1,0 +1,37 @@
+{% set _wish = content.wish %}
+
+{% set show_bought = not is_owner and wish.is_bought %}
+{% set is_buyer = not is_owner and wish.is_buyer %}
+
+<div class="card {% if show_bought %}is-bought{% endif %} {% if show_bought and not is_buyer %}is-not-buyer{% endif %}" data-bought="{{ _wish.bought }}" data-id="{{ wish.id }}" style="transition: transform 0.3s;">
+  <div class="card-header">
+    <p>{{ wish.description }}</p>
+  </div>
+
+  <div class="card-content">
+    {% if wish.url and wish.domain %}
+    <a href="{{ wish.url }}" target="_blank">{{ wish.domain }}</a>
+    {% endif %}
+
+    {% if wish.price %}
+      <p class="price">€{{ "%.2f"|format(wish.price) }}</p>
+    {% endif %}
+  </div>
+
+  <div class="card-image">
+    {% if wish.image %}
+      <img src="{{ url_for('util.upload_file', filename=wish.image) }}" alt="Image for {{ wish.description }}">
+    {% endif %}
+  </div>
+
+  <div class="card-footer">
+    {% if is_owner %}
+      <a href="{{ url_for('wish.wish_edit', wish_id=wish.id) }}" class="button blue">{{ _wish.edit }}</a>
+      <a href="{{ url_for('wish.wish_delete', wish_id=wish.id) }}" class="button red" onclick="return confirm('Delete this wish?');">{{ _wish.delete }}</a>
+    {% else %}
+      <a href="{{ url_for('wish.wish_toggle', wish_id=wish.id) }}" class="button {% if is_buyer %}red{% elif show_bought %}is-static{% else %}green{% endif %}">
+        {%- if is_buyer %}{{ _wish.cancel }}{% elif not show_bought %}{{ _wish.buy }}{% endif -%}
+      </a>
+    {% endif %}
+  </div>
+</div>

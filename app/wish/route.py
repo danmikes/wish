@@ -6,7 +6,7 @@ from .form import WishForm
 from .model import Wish
 from .function import add_wish, delete_wish, edit_wish, toggle_wish
 
-wish = Blueprint('wish', __name__, url_prefix='/wish', static_folder='.', template_folder='.')
+wish = Blueprint('wish', __name__, url_prefix='/wish', static_folder='static', template_folder='.')
 
 @wish.route('/all', methods=['GET'])
 @login_required

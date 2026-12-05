@@ -1,6 +1,6 @@
 import json
 import os
-from flask import current_app, redirect, url_for
+from flask import Flask, current_app, redirect, url_for
 from flask_assets import Environment
 from webassets.bundle import Bundle
 from flask_login import LoginManager
@@ -8,11 +8,7 @@ from flask_migrate import Migrate
 from flask_sqlalchemy import SQLAlchemy
 from flask_wtf.csrf import CSRFProtect
 from .util.logger import log
-from .util.enum import AllowedExtension
-
-project_root = os.path.dirname(os.path.dirname(__file__))
-db_path = os.path.join(project_root, 'instance', 'data.db')
-os.makedirs(os.path.dirname(db_path), exist_ok=True)
+from .util.extension import AllowedExtension
 
 csrf = CSRFProtect()
 db = SQLAlchemy()
@@ -20,7 +16,12 @@ login_manager = LoginManager()
 migrate = Migrate()
 login_manager.login_view = 'user.user_login' # type: ignore
 
-def config_app(app):
+def config_app(app: Flask):
+  db_path = os.path.join(app.instance_path, 'data.db')
+  upload_path=os.path.join(app.instance_path, 'upload')
+
+  os.makedirs(app.instance_path, exist_ok=True)
+
   app.config.update({
     'ADMIN_ID': 1,
     'ALLOWED_EXTENSIONS': AllowedExtension.as_set(),
@@ -29,30 +30,31 @@ def config_app(app):
     'SESSION_COOKIE_SAMESITE': 'Lax',
     'SESSION_COOKIE_SECURE': os.environ.get('FLASK_ENV') == 'production',
     'SQLALCHEMY_DATABASE_URI': f'sqlite:///{db_path}?check_same_thread=False',
+    'SQLALCHEMY_ENGINE_OPTIONS': {'connect_args': {'timeout': 60}},
     'SQLALCHEMY_TRACK_MODIFICATIONS': False,
-    'UPLOAD_FOLDER': os.path.join(app.root_path, 'upload'),
+    'UPLOAD_FOLDER': upload_path,
   })
 
   os.makedirs(app.config['UPLOAD_FOLDER'], exist_ok=True)
 
-def initialise_extensions(app):
+def initialise_extensions(app: Flask):
   csrf.init_app(app)
   db.init_app(app)
   login_manager.init_app(app)
   migrate.init_app(app, db)
 
-def initialise_database(app):
+def initialise_database(app: Flask):
   with app.app_context():
     from sqlalchemy import inspect
     inspector = inspect(db.engine)
     if not inspector.get_table_names():
       db.create_all()
 
-def register_blueprints(app):
+def register_blueprints(app: Flask):
   from .blueprint import register_route
   register_route(app)
 
-def build_assets(app):
+def build_assets(app: Flask):
   assets = Environment(app)
   scss = Bundle('style.css',
                 'color.scss',
@@ -62,7 +64,7 @@ def build_assets(app):
   assets.register("asset_css", scss)
   scss.build()
 
-def build_admin(app, db):
+def build_admin(app: Flask, db: SQLAlchemy):
   from .admin import init_admin
   init_admin(app, db)
 
