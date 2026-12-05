@@ -6,7 +6,7 @@ from .form import WishForm
 from .model import Wish
 from .function import add_wish, delete_wish, edit_wish, toggle_wish
 
-wish = Blueprint('wish', __name__, url_prefix='/wish', static_folder='static', template_folder='.')
+wish = Blueprint('wish', __name__, url_prefix='/wish', static_folder='static', template_folder='template')
 
 def get_own_wish(wish_id):
   wish = Wish.query.get_or_404(wish_id)
@@ -21,7 +21,7 @@ def wishes():
   users_they = [user for user in users_all if user.id != current_user.id]
   users_they.sort(key=lambda user: user.username.lower())
 
-  return render_template('wish/view.htm', users_they=users_they)
+  return render_template('view.htm', users_they=users_they)
 
 @wish.route('/add', methods=['GET', 'POST'])
 @login_required
@@ -33,7 +33,7 @@ def wish_add():
       return redirect(url_for('wish.wishes'))
 
   flash_errors(form)
-  return render_template('wish/form.htm', form=form, is_edit=False)
+  return render_template('form.htm', form=form, is_edit=False)
 
 @wish.route('/edit/<int:wish_id>', methods=['GET', 'POST'])
 @login_required
@@ -46,7 +46,7 @@ def wish_edit(wish_id):
       return redirect(url_for('wish.wishes'))
 
   flash_errors(form)
-  return render_template('wish/form.htm', form=form, wish=wish, is_edit=True)
+  return render_template('form.htm', form=form, wish=wish, is_edit=True)
 
 @wish.route('/delete/<int:wish_id>', methods =['GET', 'DELETE'])
 @login_required

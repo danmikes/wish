@@ -1,4 +1,4 @@
-{% extends 'base/base.htm' %}
+{% extends 'base.htm' %}
 
 {% set _wish=content.wish %}
 
@@ -40,14 +40,14 @@
     <a href="{{ url_for('wish.wish_add') }}" class="button green" style="width: 5rem;">{{ _wish.new }}</a>
   </div>
   {% with wishes=current_user.wishes, is_owner=true %}
-    {% include 'wish/_grid.htm' %}
+    {% include '_grid.htm' %}
   {% endwith %}
 </div>
 
 {% for user in users_they %}
 <div id="tab-{{ user.id }}" class="tab-content">
   {% with wishes=user.wishes, is_owner=false %}
-    {% include 'wish/_grid.htm' %}
+    {% include '_grid.htm' %}
   {% endwith %}
 </div>
 {% endfor %}

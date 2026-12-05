@@ -1,4 +1,4 @@
-from flask import Flask, current_app, g, session
+from flask import Flask, g, session
 from .function import (
   build_admin,
   build_assets,
@@ -11,7 +11,7 @@ from .function import (
 from .function import db
 
 def create_app():
-  app = Flask(__name__, static_folder='static', template_folder='.')
+  app = Flask(__name__, static_folder='static')
 
   @app.before_request
   def before_request():

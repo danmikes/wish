@@ -5,7 +5,7 @@ from .model import User
 from .function import handle_remove, handle_login, handle_register
 from ..util.logger import log
 
-user = Blueprint('user', __name__, url_prefix='/user', static_folder='static', template_folder='.')
+user = Blueprint('user', __name__, url_prefix='/user', static_folder='static', template_folder='template')
 
 @user.route('/all', methods=['GET'])
 @login_required

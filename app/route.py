@@ -4,7 +4,7 @@ from flask import Blueprint, redirect, render_template, request, session, url_fo
 from flask_login import current_user
 from git import Repo
 
-base = Blueprint('base', __name__, static_folder='static', template_folder='.')
+base = Blueprint('base', __name__, static_folder='static', template_folder='template')
 
 @base.route('/', methods=['GET'])
 def index():
