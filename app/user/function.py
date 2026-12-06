@@ -1,4 +1,4 @@
-from flask import flash, redirect, url_for
+from flask import flash, redirect, session, url_for
 from flask_login import current_user, login_user
 from urllib.parse import urlparse
 from ..util.email import send_email
@@ -14,6 +14,7 @@ def handle_login(form, request):
       user = User.query.filter_by(username=form.username.data).first()
       if user and user.check_password(form.password.data):
         login_user(user)
+        session['lang'] = user.lang
         flash('You logged-in', 'info')
         next = request.args.get('next')
         if not next or urlparse(next).netloc != '':

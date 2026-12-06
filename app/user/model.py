@@ -11,6 +11,7 @@ class User(UserMixin, db.Model):
   email = db.Column(db.String(120), unique=True, nullable=False)
   username = db.Column(db.String(20), unique=True, nullable=False)
   password_hash = db.Column(db.String(256), nullable=False)
+  lang = db.Column(db.String(5), nullable=False, default='nl', server_default='nl')
   timestamp = db.Column(db.DateTime, default=datetime.utcnow)
 
   wishes = db.relationship('Wish', back_populates='owner', cascade="all, delete-orphan", foreign_keys=lambda: [Wish.owner_id])

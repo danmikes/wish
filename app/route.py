@@ -2,10 +2,12 @@ import hmac
 import os
 import shutil
 import subprocess
-from flask import Blueprint, redirect, render_template, request, session, url_for
+from flask import Blueprint, redirect, request, session, url_for
 from flask_login import current_user
-from flask_migrate import upgrade
 from git import Repo
+from .function import db
+
+LANGS = {'cz', 'nl', 'en', 'ru'}
 
 base = Blueprint('base', __name__, static_folder='static', template_folder='template')
 
@@ -25,7 +27,12 @@ def toggle_font(font):
 # default = english
 @base.route('/toggle_lang/<lang>', methods=['GET'])
 def toggle_lang(lang):
+  if lang not in LANGS:
+    return redirect(url_for('base.index'))
   session['lang'] = lang
+  if current_user.is_authenticated:
+    current_user.lang = lang
+    db.session.commit()
   return redirect(url_for('base.index'))
 
 @base.route('/health', methods=['GET'])

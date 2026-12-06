@@ -45,7 +45,7 @@ class UserAdminView(SecureModelView):
     'is_buyer': _is_buyer_formatter,
   }
 
-  column_list = ['id', 'username', 'email', 'is_owner', 'is_buyer']
+  column_list = ['id', 'username', 'email', 'lang', 'is_owner', 'is_buyer']
 
   column_searchable_list = ['username', 'email']
   column_filters = ['username', 'email']
