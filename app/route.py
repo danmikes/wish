@@ -16,12 +16,6 @@ def index():
   else:
     return redirect(url_for('user.user_login'))
 
-# default = color
-@base.route('/toggle_theme/<theme>', methods=['GET'])
-def toggle_theme(theme):
-  session['theme'] = theme
-  return redirect(url_for('base.index'))
-
 # default = medium
 @base.route('/toggle_font/<font>', methods=['GET'])
 def toggle_font(font):

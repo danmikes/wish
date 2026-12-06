@@ -2,29 +2,6 @@
 
 <header class="header">
   <div class="header-container">
-    <div class="navbar-theme navbar-item has-dropdown is-hoverable"
-      hx-on:click="event.stopPropagation();
-        this.querySelector('.navbar-dropdown').classList.toggle('is-active');
-        document.querySelectorAll('.navbar-dropdown').forEach(d => {
-          if (d !== this.querySelector('.navbar-dropdown')) d.classList.remove('is-active');
-        })"
-    >
-      <a class="navbar-link" id="ThemeMenuToggle">
-        🎨
-      </a>
-      <div class="navbar-dropdown" id="themeMenu">
-        <a class="navbar-item" href="{{ url_for('base.toggle_theme', theme='color') }}">
-          <span class="emoji">🌈</span>
-        </a>
-        <a class="navbar-item" href="{{ url_for('base.toggle_theme', theme='dark') }}">
-          <span class="emoji">⚫</span>
-        </a>
-        <a class="navbar-item" href="{{ url_for('base.toggle_theme', theme='light') }}">
-          <span class="emoji">⚪</span>
-        </a>
-      </div>
-    </div>
-
     <div class="navbar-font navbar-item has-dropdown is-hoverable"
       hx-on:click="event.stopPropagation();
         this.querySelector('.navbar-dropdown').classList.toggle('is-active');
