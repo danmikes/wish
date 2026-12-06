@@ -31,7 +31,6 @@ class User(UserMixin, db.Model):
   def to_dict(self):
     return {
       'username': self.username,
-      'wishes': [wish.description for wish in self.wishes.all()],
-      'wishes_bought': [wish.description for wish in self.wishes_bought.all()],
+      'wishes': [wish.description for wish in self.wishes],  # type: ignore
+      'wishes_bought': [wish.description for wish in self.wishes_bought],  # type: ignore
     }
-
