@@ -19,4 +19,4 @@ def format_date(time):
   return datetime.fromtimestamp(time).strftime('%Y-%m-%d %H:%M:%S')
 
 def format_price(value):
-  return '' if value is None else f'{value:,}'.replace(',', '.')
+  return '' if value is None else f'{value:,}'.replace(',', '\u202f')
