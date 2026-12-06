@@ -1,4 +1,5 @@
-"""Add price column to wish table
+"""
+Wish table : add price column
 Revision ID: c3f54bf7a5c6
 Revises:
 Create Date: 2025-12-12 13:48:09.422658
