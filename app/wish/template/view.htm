@@ -9,7 +9,7 @@
 {% block title %}{{ _wish.wishes }}{% endblock %}
 
 {% block sticky %}
-<div class="tabs is-centered is-hidden-mobile">
+<div class="tabs is-centered tabs-desktop">
   <ul style="margin: 0;">
     <li class="tab-link is-toggle-rounded it-toggle" data-tab="current-user">
       <a href="#current-user">{{ current_user.username }}</a>
@@ -22,7 +22,7 @@
   </ul>
 </div>
 
-<div class="is-hidden-tablet" style="padding: 0.5rem 1rem;">
+<div class="tabs-phone" style="padding: 0.5rem 1rem;">
   <div class="select is-fullwidth is-rounded">
     <select id="tab-select" aria-label="Choose user">
       <option value="current-user">{{ current_user.username }}</option>

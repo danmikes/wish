@@ -40,6 +40,22 @@
   display: block;
 }
 
+/* Default (tablet and desktop): tabs visible, dropdown hidden */
+.tabs-phone {
+  display: none;
+}
+
+/* Phones only: dropdown visible, tabs hidden */
+@media screen and (max-width: 600px) {
+  .tabs-desktop {
+    display: none;
+  }
+
+  .tabs-phone {
+    display: block;
+  }
+}
+
 /* ---------- Grid ---------- */
 
 .column,

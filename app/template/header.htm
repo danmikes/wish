@@ -103,12 +103,12 @@
           <a class="navbar-item" href="{{ url_for('user.user_profile') }}">
             <span class="emoji">🔑</span>
           </a>
-          <a class="navbar-item" href="{{ url_for('user.user_invite') }}">
-            </span class="emoji">👤➕</span>
-          </a>
           {% if current_user.id == config.ADMIN_ID %}
             <a class="navbar-item" href="{{ url_for('admin.index') }}">
               <span class="emoji">⚙️</span>
+            </a>
+            <a class="navbar-item" href="{{ url_for('user.user_invite') }}">
+              </span class="emoji">👤➕</span>
             </a>
           {% endif %}
           <a class="navbar-item" href="{{ url_for('user.user_logout') }}">
