@@ -19,15 +19,18 @@
     "theme": "thema"
   },
   "menu": {
+    "admin": "admin",
     "cancel": "annuleer",
     "close": "sluit",
     "esc": "esc",
     "exit": "uit",
     "forgot": "wacht vergeten?",
     "info": "info",
+    "invite": "uitnodigen",
     "login": "meld aan",
     "logout": "meld af",
     "menu": "menu",
+    "profile": "profiel",
     "register": "registreer",
     "users": "gebruikers",
     "zoom": "zoom"

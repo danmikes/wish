@@ -36,8 +36,13 @@
   <div class="card">
     <h2 class="topic">☰ {{ _menu.menu }}</h2>
     <ul>
-      <li><span class="emoji">🤔</span></li>
-      <li><span class="emoji">❌</span></li>
+      <li><span class="emoji">🤔 {{ _menu.info }}</span></li>
+      <li><span class="emoji">🔑 {{ _menu.profile }}</span></li>
+      {% if current_user.id == config.ADMIN_ID %}
+        <li><span class="emoji">⚙️ {{ _menu.admin }}</span></li>
+        <li><span class="emoji">👤 {{ _menu.invite }}</span></li>
+      {% endif %}
+      <li><span class="emoji">❌ {{ _menu.logout }}</span></li>
     </ul>
   </div>
 

@@ -19,15 +19,18 @@
     "theme": "téma"
   },
   "menu": {
+    "admin": "admin",
     "cancel": "zrušit",
     "close": "uzavřít",
     "esc": "esc",
     "exit": "konec",
     "forgot": "zapomněli jste heslo?",
     "info": "info",
+    "invite": "pozvat",
     "login": "přihlásit",
     "logout": "odhlásit",
     "menu": "menu",
+    "profile": "profil",
     "register": "registrovat",
     "users": "uživatelé",
     "zoom": "yvětšit"

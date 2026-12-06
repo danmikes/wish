@@ -19,15 +19,18 @@
     "theme": "theme"
   },
   "menu": {
+    "admin": "admin",
     "cancel": "cancel",
     "close": "close",
     "esc": "esc",
     "exit": "exit",
     "forgot": "forgot_password",
     "info": "info",
+    "invite": "invite",
     "login": "log-in",
     "logout": "log-out",
     "menu": "menu",
+    "profile": "profile",
     "register": "register",
     "users": "users",
     "zoom": "zoom"

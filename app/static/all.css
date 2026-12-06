@@ -88,29 +88,19 @@ p {
   text-decoration: none; }
 
 /* ---------- Notification ---------- */
+.notifications,
+.notification {
+  margin: 0;
+  padding: 0;
+  text-align: center; }
 
 .notifications {
   flex: 0 1 300px;
-  min-width: 0;
-  text-align: center;
-}
+  min-width: 0; }
 
-.notifications .notification {
-  background-color: var(--blue);
-  border-radius: 10px;
-  color: var(--black) !important;
-  margin: 2px 0;
+.notification {
   overflow-wrap: anywhere;
-  padding: 0.4rem 0.75rem;
-  text-align: center;
-  width: 100%;
-}
-
-.notifications .notification.is-info    { background-color: var(--blue); }
-.notifications .notification.is-success { background-color: var(--green); }
-.notifications .notification.is-warning { background-color: var(--brown); }
-.notifications .notification.is-danger,
-.notifications .notification.is-error   { background-color: var(--red); }
+  width: 100%; }
 
 #flash-messages {
   animation: flashFadeOut 2s ease-in 1s forwards;
