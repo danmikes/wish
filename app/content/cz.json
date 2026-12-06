@@ -1,10 +1,4 @@
 {
-  "theme": {
-    "color": "barevný",
-    "dark": "tmavý",
-    "light": "světlý",
-    "theme": "téma"
-  },
   "font": {
     "font": "text",
     "large": "velký",
@@ -18,11 +12,18 @@
     "lang": "jazyk",
     "russian": "русский"
   },
+  "theme": {
+    "color": "barevný",
+    "dark": "tmavý",
+    "light": "světlý",
+    "theme": "téma"
+  },
   "menu": {
     "cancel": "zrušit",
     "close": "uzavřít",
     "esc": "esc",
     "exit": "konec",
+    "forgot": "zapomněli jste heslo?",
     "info": "info",
     "login": "přihlásit",
     "logout": "odhlásit",
@@ -30,6 +31,27 @@
     "register": "registrovat",
     "users": "uživatelé",
     "zoom": "yvětšit"
+  },
+  "account": {
+    "title_invite": "Pozvat člena",
+    "title_join": "Připojit se",
+    "title_forgot": "Zapomenuté heslo",
+    "title_reset": "Obnovit heslo",
+    "title_profile": "Profil",
+    "submit_invite": "Odeslat pozvánku",
+    "submit_join": "Připojit se",
+    "submit_forgot": "Odeslat odkaz pro obnovení",
+    "submit_reset": "Obnovit heslo",
+    "submit_profile": "Uložit",
+    "username": "Uživatelské jméno",
+    "email": "E-mail",
+    "password": "Heslo",
+    "confirm_password": "Potvrzení hesla",
+    "current_password": "Současné heslo",
+    "reset_password": "Nové heslo",
+    "profile_password": "Nové heslo (nechte prázdné pro zachování)",
+    "profile_current_password": "Současné heslo (nutné pro uložení)",
+    "forgot_password": "Zapomněli jste heslo?"
   },
   "user": {
     "add": "přidat",

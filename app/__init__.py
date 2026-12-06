@@ -17,7 +17,7 @@ def create_app():
 
   @app.before_request
   def before_request():
-    lang = session.get('lang', 'en')
+    lang = session.get('lang', 'nl')
     g.content = load_content(lang)
 
   @app.context_processor

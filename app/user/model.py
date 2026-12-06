@@ -8,15 +8,17 @@ class User(UserMixin, db.Model):
   __tablename__ = 'user'
 
   id = db.Column(db.Integer, primary_key=True)
+  email = db.Column(db.String(120), unique=True, nullable=False)
   username = db.Column(db.String(20), unique=True, nullable=False)
-  password_hash = db.Column(db.String(128), nullable=False)
+  password_hash = db.Column(db.String(256), nullable=False)
   timestamp = db.Column(db.DateTime, default=datetime.utcnow)
 
   wishes = db.relationship('Wish', back_populates='owner', cascade="all, delete-orphan", foreign_keys=lambda: [Wish.owner_id])
   wishes_bought = db.relationship('Wish', back_populates='buyer', foreign_keys=lambda: [Wish.buyer_id])
 
-  def __init__(self, username, password):
+  def __init__(self, username, password, email=None):
     self.username = username
+    self.email = email.lower() if email else None
     self.set_password(password)
 
   def __repr__(self):

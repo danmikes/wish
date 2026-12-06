@@ -1,17 +1,22 @@
 """
+
 Wish table : add price column
 Revision ID: c3f54bf7a5c6
 Revises:
 Create Date: 2025-12-12 13:48:09.422658
+
 """
+
 from alembic import op
 import sqlalchemy as sa
+
 
 # revision identifiers, used by Alembic.
 revision = 'c3f54bf7a5c6'
 down_revision = None
 branch_labels = None
 depends_on = None
+
 
 def upgrade():
   # For SQLite, recreate the table with new column
@@ -38,6 +43,7 @@ def upgrade():
   # Replace old table with new one
   op.drop_table('wish')
   op.rename_table('wish_new', 'wish')
+
 
 def downgrade():
   # Recreate table without price column for rollback

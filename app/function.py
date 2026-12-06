@@ -25,6 +25,12 @@ def config_app(app: Flask):
   app.config.update({
     'ADMIN_ID': 1,
     'ALLOWED_EXTENSIONS': AllowedExtension.as_set(),
+    'MAIL_SERVER': os.environ.get('MAIL_SERVER'),
+    'MAIL_PORT': int(os.environ.get('MAIL_PORT', 465)),
+    'MAIL_USE_SSL': os.environ.get('MAIL_USE_SSL', '1') == '1',
+    'MAIL_USERNAME': os.environ.get('MAIL_USERNAME'),
+    'MAIL_PASSWORD': os.environ.get('MAIL_PASSWORD'),
+    'MAIL_FROM': os.environ.get('MAIL_FROM'),
     'SECRET_KEY': os.environ.get('SECRET_KEY', 'dev-fallback-key'),
     'SESSION_COOKIE_HTTPONLY': True,
     'SESSION_COOKIE_SAMESITE': 'Lax',

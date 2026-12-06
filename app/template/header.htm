@@ -71,14 +71,14 @@
         🌐
       </a>
       <div class="navbar-dropdown" id="LanguageMenu">
-        <a class="navbar-item" href="{{ url_for('base.toggle_lang', lang='en') }}">
-          <span class="emoji">🇬🇧</span>
-        </a>
         <a class="navbar-item" href="{{ url_for('base.toggle_lang', lang='cz') }}">
           <span class="emoji">🇨🇿</span>
         </a>
         <a class="navbar-item" href="{{ url_for('base.toggle_lang', lang='nl') }}">
           <span class="emoji">🇳🇱</span>
+        </a>
+        <a class="navbar-item" href="{{ url_for('base.toggle_lang', lang='en') }}">
+          <span class="emoji">🇬🇧</span>
         </a>
         <a class="navbar-item" href="{{ url_for('base.toggle_lang', lang='ru') }}">
           <span class="emoji">🇷🇺</span>
@@ -100,14 +100,20 @@
           <span class="emoji">🤔</span>
         </a>
         {% if current_user.is_authenticated %}
-          <a class="navbar-item" href="{{ url_for('user.user_logout') }}">
-            <span class="emoji">❌</span>
+          <a class="navbar-item" href="{{ url_for('user.user_profile') }}">
+            <span class="emoji">🔑</span>
+          </a>
+          <a class="navbar-item" href="{{ url_for('user.user_invite') }}">
+            </span class="emoji">👤➕</span>
           </a>
           {% if current_user.id == config.ADMIN_ID %}
             <a class="navbar-item" href="{{ url_for('admin.index') }}">
               <span class="emoji">⚙️</span>
             </a>
           {% endif %}
+          <a class="navbar-item" href="{{ url_for('user.user_logout') }}">
+            <span class="emoji">❌</span>
+          </a>
         {% endif %}
       </div>
     </div>

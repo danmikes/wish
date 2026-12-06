@@ -1,10 +1,4 @@
 {
-  "theme": {
-    "color": "kleur",
-    "dark": "donker",
-    "light": "licht",
-    "theme": "thema"
-  },
   "font": {
     "font": "tekst",
     "large": "groot",
@@ -18,11 +12,18 @@
     "lang": "taal",
     "russian": "русский"
   },
+  "theme": {
+    "color": "kleur",
+    "dark": "donker",
+    "light": "licht",
+    "theme": "thema"
+  },
   "menu": {
     "cancel": "annuleer",
     "close": "sluit",
     "esc": "esc",
     "exit": "uit",
+    "forgot": "wacht vergeten?",
     "info": "info",
     "login": "meld aan",
     "logout": "meld af",
@@ -30,6 +31,27 @@
     "register": "registreer",
     "users": "gebruikers",
     "zoom": "zoom"
+  },
+  "account": {
+    "title_invite": "Lid uitnodigen",
+    "title_join": "Deelnemen",
+    "title_forgot": "Wachtwoord vergeten",
+    "title_reset": "Wachtwoord opnieuw instellen",
+    "title_profile": "Profiel",
+    "submit_invite": "Uitnodiging versturen",
+    "submit_join": "Deelnemen",
+    "submit_forgot": "Resetlink versturen",
+    "submit_reset": "Wachtwoord opnieuw instellen",
+    "submit_profile": "Opslaan",
+    "username": "Gebruikersnaam",
+    "email": "E-mail",
+    "password": "Wachtwoord",
+    "confirm_password": "Bevestig wachtwoord",
+    "current_password": "Huidig wachtwoord",
+    "reset_password": "Nieuw wachtwoord",
+    "profile_password": "Nieuw wachtwoord (leeg laten om te behouden)",
+    "profile_current_password": "Huidig wachtwoord (vereist om op te slaan)",
+    "forgot_password": "Wachtwoord vergeten?"
   },
   "user": {
     "add": "nieuw",

@@ -1,0 +1,36 @@
+{% extends 'base.htm' %}
+
+{% set _a = content.account or {} %}
+
+{% block css %}
+<link rel="stylesheet" type="text/css" href="{{ url_for('user.static', filename='style.css') }}">
+{% endblock %}
+
+{% block title %}{{ _a.get('title_' ~ page, title) }}{% endblock %}
+
+{% block content %}
+<section class="section">
+  <div class="container">
+    <div class="column mobile-width mt-2">
+      <h1 class="title">{{ _a.get('title_' ~ page, title) }}</h1>
+      <div class="form-container">
+        <form method="POST">
+          {{ form.hidden_tag() }}
+          {% for field in form if field.widget.input_type not in ('hidden', 'submit') %}
+          {% set _label = _a.get(page ~ '_' ~ field.name) or _a.get(field.name) or field.label.text %}
+          <div class="field">
+            <label class="label">{{ _label }}</label>
+            <div class="control">{{ field(class="input") }}</div>
+          </div>
+          {% endfor %}
+          <div class="field" style="margin-top: 20px;">
+            <button type="submit" class="button green is-fullwidth">
+              {{ _a.get('submit_' ~ page, form.submit.label.text) }}
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -30,8 +30,6 @@ class SecureModelView(ModelView):
     return redirect(url_for('user.login', next=request.url))
 
 class UserAdminView(SecureModelView):
-  column_list = ['id', 'username']
-
   def _is_owner_formatter(self, context, model, name):
     from app.wish.model import Wish
     wish_count = Wish.query.filter_by(owner_id=model.id).count()
@@ -47,10 +45,10 @@ class UserAdminView(SecureModelView):
     'is_buyer': _is_buyer_formatter,
   }
 
-  column_list = ['id', 'username', 'is_owner', 'is_buyer']
+  column_list = ['id', 'username', 'email', 'is_owner', 'is_buyer']
 
-  column_searchable_list = ['username']
-  column_filters = ['username']
+  column_searchable_list = ['username', 'email']
+  column_filters = ['username', 'email']
   column_default_sort = ('id')
 
   # form_columns = ['id', 'username', 'password', 'current_password']
@@ -70,6 +68,8 @@ class UserAdminView(SecureModelView):
   def on_model_change(self, form, model, is_created):
     if form.password.data: # type: ignore
       model.set_password(form.password.data) # type: ignore
+    if model.email:  # type: ignore
+      model.email = model.email.strip().lower()  # type: ignore
 
 class WishAdminView(SecureModelView):
   column_list = ['id', 'description', 'domain', 'price', 'owner.username', 'buyer.username', 'image_preview']
@@ -110,12 +110,12 @@ class WishAdminView(SecureModelView):
 
   def get_query(self):
     if current_user.id != 1:
-      return self.session.query(self.model).filter(self.model.owner_id == current_user.id)
+      return self.session.query(self.model).filter(self.model.owner_id == current_user.id)  # type: ignore
     return super().get_query()
 
   def get_count_query(self):
     if current_user.id != 1:
-      return self.session.query(self.model).filter(self.model.owner_id == current_user.id)
+      return self.session.query(self.model).filter(self.model.owner_id == current_user.id)  # type: ignore
     return super().get_count_query()
 
   def on_model_change(self, form, model, is_created):
@@ -123,9 +123,9 @@ class WishAdminView(SecureModelView):
       model.owner_id = current_user.id # type: ignore
 
   def delete_model(self, model):
-    if model.image:
+    if model.image:  # type: ignore
       from app.util.function import delete_image
-      delete_image(model.image)
+      delete_image(model.image)  # type: ignore
     return super().delete_model(model)
 
 def init_admin(app, db_param):

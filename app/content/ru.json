@@ -1,10 +1,4 @@
 {
-  "theme": {
-    "color": "цвет",
-    "dark": "тёмная",
-    "light": "светлая",
-    "theme": "тема"
-  },
   "font": {
     "font": "шрифт",
     "large": "крупный",
@@ -18,11 +12,18 @@
     "lang": "язык",
     "russian": "русский"
   },
+  "theme": {
+    "color": "цвет",
+    "dark": "тёмная",
+    "light": "светлая",
+    "theme": "тема"
+  },
   "menu": {
     "cancel": "отмена",
     "close": "закрыть",
     "esc": "esc",
     "exit": "выход",
+    "forgot": "забыли пароль?",
     "info": "инфо",
     "login": "войти",
     "logout": "выйти",
@@ -30,6 +31,27 @@
     "register": "регистрация",
     "users": "пользователи",
     "zoom": "масштаб"
+  },
+  "account": {
+    "title_invite": "Пригласить участника",
+    "title_join": "Присоединиться",
+    "title_forgot": "Забыли пароль",
+    "title_reset": "Сброс пароля",
+    "title_profile": "Профиль",
+    "submit_invite": "Отправить приглашение",
+    "submit_join": "Присоединиться",
+    "submit_forgot": "Отправить ссылку для сброса",
+    "submit_reset": "Сбросить пароль",
+    "submit_profile": "Сохранить",
+    "username": "Имя пользователя",
+    "email": "Эл. почта",
+    "password": "Пароль",
+    "confirm_password": "Подтвердите пароль",
+    "current_password": "Текущий пароль",
+    "reset_password": "Новый пароль",
+    "profile_password": "Новый пароль (оставьте пустым, чтобы не менять)",
+    "profile_current_password": "Текущий пароль (нужен для сохранения)",
+    "forgot_password": "Забыли пароль?"
   },
   "user": {
     "add": "добавить",

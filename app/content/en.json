@@ -1,10 +1,4 @@
 {
-  "theme": {
-    "color": "color",
-    "dark": "dark",
-    "light": "light",
-    "theme": "theme"
-  },
   "font": {
     "font": "text",
     "large": "large",
@@ -18,11 +12,18 @@
     "lang": "language",
     "russian": "русский"
   },
+  "theme": {
+    "color": "color",
+    "dark": "dark",
+    "light": "light",
+    "theme": "theme"
+  },
   "menu": {
     "cancel": "cancel",
     "close": "close",
     "esc": "esc",
     "exit": "exit",
+    "forgot": "forgot_password",
     "info": "info",
     "login": "log-in",
     "logout": "log-out",
@@ -30,6 +31,27 @@
     "register": "register",
     "users": "users",
     "zoom": "zoom"
+  },
+    "account": {
+    "title_invite": "Invite a member",
+    "title_join": "Join",
+    "title_forgot": "Forgot password",
+    "title_reset": "Reset password",
+    "title_profile": "Profile",
+    "submit_invite": "Send invite",
+    "submit_join": "Join",
+    "submit_forgot": "Send reset link",
+    "submit_reset": "Reset password",
+    "submit_profile": "Save",
+    "username": "Username",
+    "email": "Email",
+    "password": "Password",
+    "confirm_password": "Confirm password",
+    "current_password": "Current password",
+    "reset_password": "New password",
+    "profile_password": "New password (leave blank to keep)",
+    "profile_current_password": "Current password (required to save)",
+    "forgot_password": "Forgot password?"
   },
   "user": {
     "add": "add",
