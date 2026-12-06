@@ -8,3 +8,14 @@
 .form .control {
   font-size: var(--medium);
 }
+
+.forgot-link {
+  display: inline-block;
+  transition: transform 0.15s ease, color 0.15s ease;
+}
+
+.forgot-link:hover {
+  color: darkcyan !important;
+  transform: scale(1.1);
+  text-decoration: underline;
+}
