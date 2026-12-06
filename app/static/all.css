@@ -13,7 +13,7 @@ body {
 body {
   display: flex;
   flex-direction: column;
-  font-size: clamp(var(--medi um), 4vwvar(--small), var(--large)); }
+  font-size: clamp(var(--medium), 4vwvar(--small), var(--large)); }
 
 .page-container {
   display: flex;
