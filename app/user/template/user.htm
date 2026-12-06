@@ -3,7 +3,7 @@
 {% set _a = content.account or {} %}
 
 {% block css %}
-<link rel="stylesheet" type="text/css" href="{{ url_for('user.static', filename='style.css') }}">
+<link rel="stylesheet" type="text/css" href="{{ url_for('user.static', filename='user.css') }}">
 {% endblock %}
 
 {% block title %}{{ _a.get('title_' ~ page, title) }}{% endblock %}
@@ -23,14 +23,21 @@
             <div class="control">{{ field(class="input") }}</div>
           </div>
           {% endfor %}
-          <div class="field" style="margin-top: 20px;">
-            <button type="submit" class="button green is-fullwidth">
+          <div class="field" style="margin-top: 20px; display: flex; flex-wrap: nowrap; gap: 10px;">
+            <button type="submit" class="button green" style="flex: 1 1 0; min-width: 0;">
               {{ _a.get('submit_' ~ page, form.submit.label.text) }}
             </button>
+            <a href="{{ cancel_url or url_for('wish.wishes') }}" id="cancel-btn" class="button brown" style="flex: 1 1 0; min-width: 0;">
+              {{ _a.get('cancel', 'Cancel') }}
+            </a>
           </div>
         </form>
       </div>
     </div>
   </div>
 </section>
+{% endblock %}
+
+{% block js %}
+<script src="{{ url_for('user.static', filename='user.js') }}"></script>
 {% endblock %}
