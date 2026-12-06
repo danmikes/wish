@@ -1,6 +1,5 @@
-"""
+"""Wish table : add price column
 
-Wish table : add price column
 Revision ID: c3f54bf7a5c6
 Revises:
 Create Date: 2025-12-12 13:48:09.422658
@@ -20,7 +19,8 @@ depends_on = None
 
 def upgrade():
   # For SQLite, recreate the table with new column
-  op.create_table('wish_new',
+  op.create_table(
+    'wish_new',
     sa.Column('id', sa.Integer(), nullable=False),
     sa.Column('description', sa.String(length=255), nullable=False),
     sa.Column('price', sa.Numeric(precision=10, scale=2), nullable=True),
@@ -30,7 +30,7 @@ def upgrade():
     sa.Column('buyer_id', sa.Integer(), nullable=True),
     sa.ForeignKeyConstraint(['owner_id'], ['user.id'], ondelete='CASCADE'),
     sa.ForeignKeyConstraint(['buyer_id'], ['user.id'], ondelete='SET NULL'),
-    sa.PrimaryKeyConstraint('id')
+    sa.PrimaryKeyConstraint('id'),
   )
 
   # Copy all data from old table
@@ -47,7 +47,8 @@ def upgrade():
 
 def downgrade():
   # Recreate table without price column for rollback
-  op.create_table('wish_old',
+  op.create_table(
+    'wish_old',
     sa.Column('id', sa.Integer(), nullable=False),
     sa.Column('description', sa.String(length=255), nullable=False),
     sa.Column('url', sa.String(length=255), nullable=True),
@@ -56,7 +57,7 @@ def downgrade():
     sa.Column('buyer_id', sa.Integer(), nullable=True),
     sa.ForeignKeyConstraint(['owner_id'], ['user.id'], ondelete='CASCADE'),
     sa.ForeignKeyConstraint(['buyer_id'], ['user.id'], ondelete='SET NULL'),
-    sa.PrimaryKeyConstraint('id')
+    sa.PrimaryKeyConstraint('id'),
   )
 
   # Copy data back, excluding price column

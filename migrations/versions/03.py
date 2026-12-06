@@ -1,6 +1,5 @@
-"""
+"""add email
 
-add email
 Revision ID: 06f83d42177a
 Revises: 6f6876048b95
 Create Date: 2026-12-06 10:20:33.170387
