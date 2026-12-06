@@ -158,6 +158,15 @@ def init_admin(app, db_param):
           if (brand && brand.href.endsWith('/admin')) {
               brand.href = '/';
           }
+
+          var cell = document.querySelector('table.model-list td.list-buttons-column');
+          if (cell) {
+              var index = cell.cellIndex;
+              var headers = document.querySelectorAll('table.model-list thead th');
+              if (headers[index]) {
+                  headers[index].textContent = 'Edit';
+              }
+          }
       });
       </script>
       """
