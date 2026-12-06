@@ -54,7 +54,7 @@ p {
   margin-top: auto;
 }
 
-/* ---------- Form controls & buttons ---------- */
+/* ---------- Form control & button ---------- */
 
 .textarea,
 .input {
@@ -107,7 +107,7 @@ p {
   text-decoration: none;
 }
 
-/* ---------- Notifications ---------- */
+/* ---------- Notification ---------- */
 
 .notifications,
 .notification {
@@ -145,7 +145,7 @@ p {
   }
 }
 
-/* ---------- Navbar ---------- */
+/* ---------- NavBar ---------- */
 
 .header-container {
   align-items: center;

@@ -53,7 +53,7 @@ def user_invite():
   result = handle_invite(form)
   if result:
     return result
-  return render_template('form.htm', form=form, title='Invite a member', page='invite')
+  return render_template('user.htm', form=form, title='Invite a member', page='invite')
 
 @user.route('/join/<token>', methods=['GET', 'POST'])
 def user_join(token):
@@ -65,7 +65,7 @@ def user_join(token):
   result = handle_join(form, data['email'])
   if result:
     return result
-  return render_template('form.htm', form=form, title='Join', page='join')
+  return render_template('user.htm', form=form, title='Join', page='join')
 
 @user.route('/forgot', methods=['GET', 'POST'])
 def user_forgot():
@@ -75,7 +75,7 @@ def user_forgot():
   result = handle_forgot(form)
   if result:
     return result
-  return render_template('form.htm', form=form, title='Forgot password', page='forgot')
+  return render_template('user.htm', form=form, title='Forgot password', page='forgot')
 
 @user.route('/reset/<token>', methods=['GET', 'POST'])
 def user_reset(token):
@@ -90,7 +90,7 @@ def user_reset(token):
     flash('Password updated. Please log in.', 'info')
     return redirect(url_for('user.user_login'))
   flash_errors(form)
-  return render_template('form.htm', form=form, title='Reset password', page='reset')
+  return render_template('user.htm', form=form, title='Reset password', page='reset')
 
 @user.route('/profile', methods=['GET', 'POST'])
 @login_required
@@ -99,4 +99,4 @@ def user_profile():
   result = handle_profile(form)
   if result:
     return result
-  return render_template('form.htm', form=form, title='Profile', page='profile')
+  return render_template('user.htm', form=form, title='Profile', page='profile')

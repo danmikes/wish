@@ -83,9 +83,6 @@ def fill_wish(form, wish=None):
   wish.url = Wish.clean_url(form.url.data) if form.url.data else None
   wish.price = round_price(form.price.data)
 
-  # if form.image.data:
-  #   wish.image = form.image.data
-
   return wish
 
 def save_wish(wish=None):

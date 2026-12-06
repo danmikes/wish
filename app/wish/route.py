@@ -33,7 +33,7 @@ def wish_add():
       return redirect(url_for('wish.wishes'))
 
   flash_errors(form)
-  return render_template('form.htm', form=form, is_edit=False)
+  return render_template('wish.htm', form=form, is_edit=False)
 
 @wish.route('/edit/<int:wish_id>', methods=['GET', 'POST'])
 @login_required
@@ -46,7 +46,7 @@ def wish_edit(wish_id):
       return redirect(url_for('wish.wishes'))
 
   flash_errors(form)
-  return render_template('form.htm', form=form, wish=wish, is_edit=True)
+  return render_template('wish.htm', form=form, wish=wish, is_edit=True)
 
 @wish.route('/delete/<int:wish_id>', methods =['GET', 'DELETE'])
 @login_required

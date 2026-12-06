@@ -44,7 +44,7 @@ p {
 .footer {
   margin-top: auto; }
 
-/* ---------- Form controls & buttons ---------- */
+/* ---------- Form control & button ---------- */
 .textarea,
 .input {
   background-color: var(--back-2); }
@@ -87,7 +87,7 @@ p {
   text-align: center;
   text-decoration: none; }
 
-/* ---------- Notifications ---------- */
+/* ---------- Notification ---------- */
 
 .notifications {
   flex: 0 1 300px;
@@ -127,7 +127,7 @@ p {
     opacity: 0;
     visibility: hidden; } }
 
-/* ---------- Navbar ---------- */
+/* ---------- NavBar ---------- */
 .header-container {
   align-items: center;
   display: flex;

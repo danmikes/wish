@@ -14,7 +14,7 @@ class CustomAdminView(AdminIndexView):
     return current_user.is_authenticated and current_user.id == current_app.config['ADMIN_ID']
 
   def inaccessible_callback(self, name, **kwargs):
-    return redirect(url_for('user.login', next=request.url))
+    return redirect(url_for('user.user_login', next=request.url))
 
 admin = Admin(
     name='Home',
@@ -27,7 +27,7 @@ class SecureModelView(ModelView):
     return current_user.is_authenticated and current_user.id == current_app.config['ADMIN_ID']
 
   def inaccessible_callback(self, name, **kwargs):
-    return redirect(url_for('user.login', next=request.url))
+    return redirect(url_for('user.user_login', next=request.url))
 
 class UserAdminView(SecureModelView):
   def _is_owner_formatter(self, context, model, name):
@@ -51,7 +51,6 @@ class UserAdminView(SecureModelView):
   column_filters = ['username', 'email']
   column_default_sort = ('id')
 
-  # form_columns = ['id', 'username', 'password', 'current_password']
   form_excluded_columns = ['password_hash', 'timestamp']
 
   form_extra_fields = {
