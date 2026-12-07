@@ -12,12 +12,6 @@
     "lang": "language",
     "russian": "русский"
   },
-  "theme": {
-    "color": "color",
-    "dark": "dark",
-    "light": "light",
-    "theme": "theme"
-  },
   "menu": {
     "admin": "admin",
     "cancel": "cancel",
