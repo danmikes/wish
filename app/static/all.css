@@ -139,10 +139,16 @@ p {
 .navbar-item.has-dropdown .navbar-link::after {
   display: none; }
 
+.navbar-item.has-dropdown {
+  position: relative; }
+
 .navbar-dropdown {
-  margin: 0 !important;
-  padding: 0 !important;
-  width: auto; }
+  left: 0;
+  min-width: 100%;
+  position: absolute;
+  top: 100%;
+  width: auto;
+  z-index: 200; }
 
 .navbar-dropdown a {
   align-items: center;
@@ -183,8 +189,7 @@ p {
 
 @media screen and (max-width: 768px) {
   .navbar-dropdown {
-    display: none;
-    width: 100%; }
+    display: none; }
   .navbar-dropdown.is-active {
     display: block; }
   .header-container {
@@ -209,6 +214,8 @@ p {
   background-color: var(--back-1);
   border-radius: 20px;
   height: auto;
+  max-width: 100%;
+  min-height: 0;
   padding: 10px;
   width: 250px; }
 
