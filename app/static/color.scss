@@ -1,11 +1,4 @@
 :root {
-  /* palette */
-  --black: #383838;
-  --darkgrey: #666;
-  --grey: #999;
-  --lightgrey: #d8d8d8;
-  --white: #e8e8e8;
-
   /* surfaces */
   --back-1: var(--black);
   --back-2: var(--darkgrey);
@@ -21,19 +14,24 @@
   --text-2: var(--lightgrey);
   --text-3: var(--grey);
 
-  /* button fills (light, so black text works on them) */
+  /* button fills */
   --btn-1: var(--lightgrey);
   --btn-2: lightblue;
   --btn-3: lightgreen;
 
-  /* accents */
+  /* palette */
+  --black: #383838;
   --blue: lightblue;
   --brown: #db8;
-  --green: lightgreen;
-  --red: pink;
-  --orange: orange;
   --cyan: cyan;
+  --darkgrey: #666;
+  --green: lightgreen;
+  --grey: #999;
+  --lightgrey: #d8d8d8;
   --magenta: magenta;
+  --orange: orange;
+  --red: pink;
+  --white: #e8e8e8;
   --yellow: yellow;
 
   color-scheme: only dark;

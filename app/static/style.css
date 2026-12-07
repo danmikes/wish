@@ -177,6 +177,7 @@ p {
 }
 
 .navbar-dropdown {
+  background-color: var(--back-2);
   left: 0;
   min-width: 100%;
   position: absolute;

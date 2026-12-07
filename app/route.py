@@ -18,12 +18,6 @@ def index():
   else:
     return redirect(url_for('user.user_login'))
 
-# default = medium
-@base.route('/toggle_font/<font>', methods=['GET'])
-def toggle_font(font):
-  session['font'] = font
-  return redirect(url_for('base.index'))
-
 # default = english
 @base.route('/toggle_lang/<lang>', methods=['GET'])
 def toggle_lang(lang):

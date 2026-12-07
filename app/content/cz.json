@@ -1,10 +1,4 @@
 {
-  "font": {
-    "font": "text",
-    "large": "velký",
-    "medium": "střední",
-    "small": "malý"
-  },
   "lang": {
     "czech": "čeština",
     "dutch": "nederlands",

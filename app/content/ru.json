@@ -1,10 +1,4 @@
 {
-  "font": {
-    "font": "шрифт",
-    "large": "крупный",
-    "medium": "средний",
-    "small": "мелкий"
-  },
   "lang": {
     "czech": "čeština",
     "dutch": "nederlands",

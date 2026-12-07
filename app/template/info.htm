@@ -1,28 +1,8 @@
-{% set _theme=content.theme %}
-{% set _font=content.font %}
 {% set _lang=content.lang %}
 {% set _menu=content.menu %}
 {% set _wish=content.wish %}
 
 <div class="container">
-  <div class="card">
-    <h2 class="topic">🎨 {{ _theme.theme }}</h2>
-    <ul>
-      <li><span class="emoji small">🌈</span> <span>{{ _theme.color }}</span></li>
-      <li><span class="emoji medium">⚫</span> <span>{{ _theme.dark }}</span></li>
-      <li><span class="emoji small">⚪</span> <span>{{ _theme.light }}</span></li>
-    </ul>
-  </div>
-
-  <div class="card">
-    <h2 class="topic">A {{ _font.font }}</h2>
-    <ul>
-      <li><span class="large">A</span> <span>{{ _font.large }}</span></li>
-      <li><span class="medium">A</span> <span>{{ _font.medium }}</span></li>
-      <li><span class="small">A</span> <span>{{ _font.small }}</span></li>
-    </ul>
-  </div>
-
   <div class="card">
     <h2 class="topic">🌐 Language</h2>
     <ul>

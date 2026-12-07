@@ -2,41 +2,6 @@
 
 <header class="header">
   <div class="header-container">
-    <div class="navbar-font navbar-item has-dropdown is-hoverable"
-      hx-on:click="event.stopPropagation();
-        this.querySelector('.navbar-dropdown').classList.toggle('is-active');
-        document.querySelectorAll('.navbar-dropdown').forEach(d => {
-          if (d !== this.querySelector('.navbar-dropdown')) d.classList.remove('is-active');
-        })"
-    >
-      <a class="navbar-link" id="fontMenuToggle">
-        A
-      </a>
-      <div class="navbar-dropdown" id="fontMenu">
-        <a class="navbar-item" href="{{ url_for('base.toggle_font', font='large') }}">
-          <span class="large">A</span>
-        </a>
-        <a class="navbar-item" href="{{ url_for('base.toggle_font', font='medium') }}">
-          <span class="medium">A</span>
-        </a>
-        <a class="navbar-item" href="{{ url_for('base.toggle_font', font='small') }}">
-          <span class="small">A</span>
-        </a>
-      </div>
-    </div>
-
-    <div id="flash-messages" class="notifications" hx-swap-oob="true">
-      {% with messages = get_flashed_messages(with_categories=true) %}
-        {% if messages %}
-          {% for category, message in messages %}
-            <div class="notification is-{{ category }}">
-              {{ message }}
-            </div>
-          {% endfor %}
-        {% endif %}
-      {% endwith %}
-    </div>
-
     <div class="navbar-language navbar-item has-dropdown is-hoverable"
       hx-on:click="event.stopPropagation();
         this.querySelector('.navbar-dropdown').classList.toggle('is-active');
@@ -61,6 +26,18 @@
           <span class="emoji">🇷🇺</span>
         </a>
       </div>
+    </div>
+
+    <div id="flash-messages" class="notifications" hx-swap-oob="true">
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+          {% for category, message in messages %}
+            <div class="notification is-{{ category }}">
+              {{ message }}
+            </div>
+          {% endfor %}
+        {% endif %}
+      {% endwith %}
     </div>
 
     <div class="navbar-main navbar-item has-dropdown is-hoverable"
