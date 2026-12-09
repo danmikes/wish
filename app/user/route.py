@@ -1,4 +1,4 @@
-from flask import Blueprint, flash, jsonify, redirect, render_template, request, url_for
+from flask import Blueprint, flash, jsonify, redirect, render_template, request, session, url_for
 from flask_login import current_user, login_required, logout_user
 from .form import LoginForm, RegistrationForm, InviteForm, ForgotForm, ResetForm, ProfileForm
 from .model import User
@@ -36,6 +36,7 @@ def user_login():
 @login_required
 def user_logout():
   logout_user()
+  session.pop('lang', None)
   flash('You logged-out', 'info')
   return redirect(url_for('user.user_login'))
 
