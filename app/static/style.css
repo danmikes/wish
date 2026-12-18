@@ -124,6 +124,24 @@ p {
 .notification {
   overflow-wrap: anywhere;
   width: 100%;
+  color: var(--black) !important;
+  font-weight: 600;
+}
+
+.notification.is-danger {
+  background-color: var(--orange);
+}
+
+.notification.is-info {
+  background-color: var(--green);
+}
+
+.notification.is-success {
+  background-color: var(--cyan);
+}
+
+.notification.is-warning {
+  background-color: var(--red);
 }
 
 #flash-messages {
